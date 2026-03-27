@@ -1,0 +1,31 @@
+{
+  "name": "@anthropic-skills/skill-omo",
+  "version": "1.0.0",
+  "description": "OMO (Oh-My-OpenCode): Conductor-mode task orchestrator for complex multi-step work",
+  "keywords": [
+    "claude-code",
+    "claude-code-skills",
+    "skill",
+    "skillpack",
+    "orchestrator",
+    "ai-coding-assistant",
+    "ai-developer-tools",
+    "slash-commands"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "skill.json",
+    "SKILL.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/castor12m/skill-pack-private.git",
+    "directory": "packages/skill-omo"
+  }
+}

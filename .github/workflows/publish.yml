@@ -1,0 +1,54 @@
+name: Publish to GitHub Packages
+
+# Manual trigger only.
+# Automated publishing on push is intentionally omitted — you should review
+# what gets published to your org's package registry before triggering.
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "Package to publish (skill-omo | skill-lol | skill-ulw | all)"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - skill-omo
+          - skill-lol
+          - skill-ulw
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: "https://npm.pkg.github.com"
+          # Scope must match the scope used in your package.json names.
+          # Replace @anthropic-skills with your own org scope.
+          scope: "@anthropic-skills"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Publish all packages
+        if: ${{ github.event.inputs.package == 'all' }}
+        run: npm publish --workspaces
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish single package
+        if: ${{ github.event.inputs.package != 'all' }}
+        run: npm publish
+        working-directory: packages/${{ github.event.inputs.package }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,6 @@
+{
+  "name": "lol",
+  "command": "/lol",
+  "entry": "SKILL.md",
+  "files": ["SKILL.md"]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ulw",
+  "command": "/ulw",
+  "entry": "SKILL.md",
+  "files": ["SKILL.md"]
+}

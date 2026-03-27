@@ -1,0 +1,6 @@
+{
+  "name": "omo",
+  "command": "/omo",
+  "entry": "SKILL.md",
+  "files": ["SKILL.md"]
+}

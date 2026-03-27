@@ -1,0 +1,33 @@
+{
+  "name": "@anthropic-skills/skill-ulw",
+  "version": "1.0.0",
+  "description": "ULW (UltraWork): Multi-LLM orchestrator combining Claude and Gemini for quality-maximized work",
+  "keywords": [
+    "claude-code",
+    "claude-code-skills",
+    "skill",
+    "skillpack",
+    "orchestrator",
+    "multi-llm",
+    "gemini",
+    "ai-coding-assistant",
+    "ai-developer-tools",
+    "slash-commands"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "skill.json",
+    "SKILL.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/castor12m/skill-pack-private.git",
+    "directory": "packages/skill-ulw"
+  }
+}
